@@ -16,7 +16,7 @@ class StonecutterConfiguratorPlugin : Plugin<Settings> {
 
             extensions.configure<StonecutterSettings> {
                 kotlinController = true
-                centralScript = "build.gradle.kts"
+                centralScript = "build.gradle"
 
                 create(rootProject) {
                     registeredBuilds.builds.forEach { (name, version, experimental) ->
