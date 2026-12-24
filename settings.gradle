@@ -1,10 +1,18 @@
 pluginManagement {
-    includeBuild('build-logic')
-
     repositories {
-        maven { url = 'https://maven.kikugie.dev/releases' }
         gradlePluginPortal()
+        mavenCentral()
+        exclusiveContent {
+            forRepository {
+                maven { url = 'https://maven.kikugie.dev/releases' }
+            }
+            filter {
+                includeGroupAndSubgroups('dev.kikugie')
+            }
+        }
     }
+
+    includeBuild('build-logic')
 }
 
 plugins {

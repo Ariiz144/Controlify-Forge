@@ -19,10 +19,10 @@ class StonecutterConfiguratorPlugin : Plugin<Settings> {
                 centralScript = "build.gradle"
 
                 create(rootProject) {
-                    registeredBuilds.builds.forEach { (name, version, experimental) ->
+                    registeredBuilds.builds.forEach { (name, mcVersion, experimental) ->
                         if (ciSingleBuild != null && ciSingleBuild != name) return@forEach
 
-                        vers(name, version)
+                        version(name, mcVersion)
                     }
                     if (ciSingleBuild == null) {
                         vcsVersion = registeredBuilds.vcsVersion
