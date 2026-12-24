@@ -1,0 +1,11 @@
+{
+  "vcsVersion": "1.20.1-forge",
+  "builds": {
+    "1.20.1": {
+      "platforms": [
+        "forge"
+      ],
+      "semver": "2.1.9"
+    }
+  }
+}
