@@ -2,6 +2,7 @@ pluginManagement {
     includeBuild('build-logic')
 
     repositories {
+        maven { url = 'https://maven.kikugie.dev/releases' }
         gradlePluginPortal()
     }
 }
