@@ -16,13 +16,13 @@ class StonecutterConfiguratorPlugin : Plugin<Settings> {
 
             extensions.configure<StonecutterSettings> {
                 kotlinController = true
-                centralScript = "build.gradle"
+                centralScript = "build.gradle.kts"
 
                 create(rootProject) {
-                    registeredBuilds.builds.forEach { (name, mcVersion, experimental) ->
+                    registeredBuilds.builds.forEach { (name, version, experimental) ->
                         if (ciSingleBuild != null && ciSingleBuild != name) return@forEach
 
-                        version(name, mcVersion)
+                        vers(name, version)
                     }
                     if (ciSingleBuild == null) {
                         vcsVersion = registeredBuilds.vcsVersion
