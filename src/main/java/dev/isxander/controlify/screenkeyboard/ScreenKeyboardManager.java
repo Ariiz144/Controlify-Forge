@@ -44,7 +44,16 @@ public final class ScreenKeyboardManager {
                     (keyCode, scanCode, modifiers) -> textFieldTarget().ifPresent(field -> field.keyPressed(keyCode, scanCode, modifiers)),
                     (codePoint, modifiers) -> textFieldTarget().ifPresent(field -> field.charTyped(codePoint, modifiers))
             ));
-            ((ScreenAccessor) screen).invokeAddRenderableWidget(keyboard);
+            try {
+                var addRenderableWidget = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(
+                        Screen.class,
+                        "m_142416_",
+                        net.minecraft.client.gui.components.events.GuiEventListener.class
+                );
+                addRenderableWidget.invoke(screen, keyboard);
+            } catch (ReflectiveOperationException e) {
+                throw new RuntimeException("Failed to add on-screen keyboard widget to screen", e);
+            }
         }
 
         target = textField;
@@ -58,6 +67,10 @@ public final class ScreenKeyboardManager {
             activeScreen = null;
             keyboard = null;
         }
+    }
+
+    public static boolean isKeyboardVisible() {
+        return keyboard != null && keyboard.visible;
     }
 
     private static Optional<EditBox> textFieldTarget() {
