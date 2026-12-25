@@ -149,6 +149,23 @@ public class InputBindingImpl implements InputBinding {
 
         float analogue = this.boundInput.state(state);
 
+        if (!this.suppressed && !(this.boundInput instanceof dev.isxander.controlify.bindings.input.ButtonComboInput)) {
+            Set<BindContext> thisTickContexts = Controlify.instance().thisTickBindContexts();
+            List<ResourceLocation> relevant = this.boundInput.getRelevantInputs();
+            if (!relevant.isEmpty()) {
+                boolean comboActive = this.controller.input().stream()
+                        .flatMap(input -> input.getAllBindings().stream())
+                        .filter(other -> other != this && other.boundInput() instanceof dev.isxander.controlify.bindings.input.ButtonComboInput)
+                        .filter(other -> other.contexts().isEmpty() || other.contexts().stream().anyMatch(thisTickContexts::contains))
+                        .anyMatch(other -> other.boundInput().state(state) > 0f
+                                && other.boundInput().getRelevantInputs().stream().anyMatch(relevant::contains));
+                if (comboActive) {
+                    this.suppressed = true;
+                    analogue = 0f;
+                }
+            }
+        }
+
         switch (fakePressState) {
             case 0 -> analogue = 0;
             case 1,2 -> analogue = 1;
