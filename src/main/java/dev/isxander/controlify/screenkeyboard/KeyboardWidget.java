@@ -63,7 +63,7 @@ public abstract class KeyboardWidget<T extends KeyboardWidget.Key> extends Abstr
         }
 
         guiGraphics.pose().pushPose();
-        guiGraphics.pose().translate(0.0f, 0.0f, 400.0f);
+        guiGraphics.pose().translate(0.0f, 0.0f, 1000.0f);
 
         // draw in a managed context so we can batch render calls
         // everything within here is rendered in a single draw call

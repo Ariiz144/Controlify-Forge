@@ -77,7 +77,7 @@ public final class ScreenKeyboardManager {
         return Optional.ofNullable(target);
     }
 
-    private static void hideKeyboard() {
+    public static void hideKeyboard() {
         if (keyboard != null) {
             keyboard.visible = false;
             keyboard.active = false;

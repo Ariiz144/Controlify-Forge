@@ -179,6 +179,11 @@ public class ScreenProcessor<T extends Screen> {
         if (ControlifyBindings.GUI_PRESS.on(controller).guiPressed().get() || (vmouseEnabled && touchpadPressed && !prevTouchpadPressed)) {
             screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
         }
+        if (dev.isxander.controlify.screenkeyboard.ScreenKeyboardManager.isKeyboardVisible() && ControlifyBindings.GUI_BACK.on(controller).guiPressed().get()) {
+            dev.isxander.controlify.screenkeyboard.ScreenKeyboardManager.hideKeyboard();
+            playClackSound();
+            return;
+        }
         if (screen.shouldCloseOnEsc() && ControlifyBindings.GUI_BACK.on(controller).guiPressed().get()) {
             playClackSound();
             screen.onClose();
