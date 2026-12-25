@@ -62,6 +62,9 @@ public abstract class KeyboardWidget<T extends KeyboardWidget.Key> extends Abstr
             key.render(guiGraphics, mouseX, mouseY, partialTick);
         }
 
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(0.0f, 0.0f, 1000.0f);
+
         // draw in a managed context so we can batch render calls
         // everything within here is rendered in a single draw call
         Blit.drawManaged(guiGraphics, bufferSource -> {
@@ -83,6 +86,8 @@ public abstract class KeyboardWidget<T extends KeyboardWidget.Key> extends Abstr
                 key.renderKeyForeground(guiGraphics, mouseX, mouseY, partialTick);
             }
         });
+
+        guiGraphics.pose().popPose();
     }
 
     @Override

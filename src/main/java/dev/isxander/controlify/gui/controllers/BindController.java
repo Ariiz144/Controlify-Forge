@@ -152,21 +152,30 @@ public class BindController implements Controller<Input> {
             ControllerStateView state = input.stateNow();
             ControllerStateView prevState = input.stateThen();
 
-            Set<ResourceLocation> buttonsDown = new LinkedHashSet<>();
+            Set<ResourceLocation> inputsDown = new LinkedHashSet<>();
             for (ResourceLocation button : state.getButtons()) {
                 if (state.isButtonDown(button)) {
-                    buttonsDown.add(button);
+                    inputsDown.add(button);
+                }
+            }
+            for (ResourceLocation axis : state.getAxes()) {
+                if (state.getAxisState(axis) > 0.5f) {
+                    inputsDown.add(axis);
                 }
             }
 
             if (!capturedButtons.isEmpty()) {
-                capturedButtons.addAll(buttonsDown);
-                if (buttonsDown.isEmpty()) {
+                capturedButtons.addAll(inputsDown);
+                if (inputsDown.isEmpty()) {
                     capturingCombo = false;
                     Set<ResourceLocation> completedButtons = new LinkedHashSet<>(capturedButtons);
                     capturedButtons.clear();
                     if (completedButtons.size() == 1) {
-                        return Optional.of(new ButtonInput(completedButtons.iterator().next()));
+                        ResourceLocation single = completedButtons.iterator().next();
+                        if (state.getAxes().contains(single)) {
+                            return Optional.of(new AxisInput(single));
+                        }
+                        return Optional.of(new ButtonInput(single));
                     }
                     return Optional.of(new ButtonComboInput(completedButtons.stream().toList()));
                 }
@@ -175,7 +184,7 @@ public class BindController implements Controller<Input> {
 
             for (ResourceLocation button : state.getButtons()) {
                 if (state.isButtonDown(button) && !prevState.isButtonDown(button)) {
-                    capturedButtons.addAll(buttonsDown);
+                    capturedButtons.addAll(inputsDown);
                     capturingCombo = true;
                     return Optional.empty();
                 }
@@ -183,7 +192,9 @@ public class BindController implements Controller<Input> {
 
             for (ResourceLocation axis : state.getAxes()) {
                 if (state.getAxisState(axis) > 0.5f && prevState.getAxisState(axis) <= 0.5f) {
-                    return Optional.of(new AxisInput(axis));
+                    capturedButtons.addAll(inputsDown);
+                    capturingCombo = true;
+                    return Optional.empty();
                 }
             }
 

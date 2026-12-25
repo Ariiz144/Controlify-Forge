@@ -2,7 +2,7 @@ package dev.isxander.controlify.mixins.feature.screenop;
 
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.components.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenDirection;
@@ -26,7 +26,4 @@ public interface ScreenAccessor {
 
     @Accessor
     List<Renderable> getRenderables();
-
-    @Invoker
-    <T extends GuiEventListener & Renderable & NarratableEntry> T invokeAddRenderableWidget(T widget);
 }

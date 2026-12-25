@@ -473,7 +473,7 @@ public class VirtualMouseHandler {
     }
 
     public boolean isVirtualMouseEnabled() {
-        return virtualMouseEnabled;
+        return virtualMouseEnabled && !dev.isxander.controlify.screenkeyboard.ScreenKeyboardManager.isKeyboardVisible();
     }
 
     public int getCurrentX(float deltaTime) {
