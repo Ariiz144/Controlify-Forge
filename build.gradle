@@ -240,7 +240,7 @@ publishMods {
     dryRun = false
     file = reobfJar.archiveFile
     additionalFiles.from(tasks.named("sourcesJar").flatMap { it.archiveFile })
-    changelog = project.file('RELEASE_NOTES.md').getText()
+    changelog = rootProject.file('RELEASE_NOTES.md').getText()
     type = STABLE
     modLoaders.add("forge")
     displayName = "[Forge 1.20.1] v${mod_version}"
