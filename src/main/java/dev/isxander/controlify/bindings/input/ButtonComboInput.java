@@ -24,7 +24,7 @@ public record ButtonComboInput(List<ResourceLocation> buttons) implements Input 
 
     @Override
     public float state(ControllerStateView state) {
-        return buttons.stream().allMatch(state::isButtonDown) ? 1f : 0f;
+        return buttons.stream().allMatch(input -> state.isButtonDown(input) || state.getAxisState(input) > 0.5f) ? 1f : 0f;
     }
 
     @Override
