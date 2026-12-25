@@ -53,7 +53,7 @@ jobs:
         with:
           cache-read-only: false
       - name: Build ${{ matrix.target }}
-        run: ./gradlew "Refresh active project" ":${CI_SINGLE_BUILD}:build" --stacktrace
+        run: ./gradlew "Refresh active project" ":${CI_SINGLE_BUILD}:build" --no-configuration-cache --stacktrace
         env:
           CI_SINGLE_BUILD: ${{ matrix.target }}
       - uses: actions/upload-artifact@v4
